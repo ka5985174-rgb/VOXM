@@ -1,0 +1,69 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env.local
+.env.admin.local
+
+# Dependencies and build
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local and backup files
+*.local
+*.bak
+*.before-*.bak
+
+# Project backups and archives
+backups/
+*.zip
+*.bak
+*.before-*
+*.before*
+index.before*
+style.css.before*
+
+
+# Project backups and archives
+backups/
+*.zip
+*.bak
+*.before-*
+*.before*
+index.before*
+style.css.before*
+
+
+# All backup variants
+*.backup*
+*.bak*
+*.before*
+
+# Local maintenance scripts and old snapshots
+scripts/reset-student-password.mjs
+*pre-icons*

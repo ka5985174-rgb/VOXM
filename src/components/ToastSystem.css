@@ -1,0 +1,113 @@
+.voxm-toast-container {
+  position: fixed;
+  z-index: 99999;
+  top: 22px;
+  right: 22px;
+  width: min(390px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  direction: rtl;
+  pointer-events: none;
+  font-family: 'Zain', sans-serif;
+}
+
+.voxm-toast {
+  overflow: hidden;
+  background: #fff;
+  color: #263d33;
+  border: 1px solid rgba(23,107,80,.10);
+  border-radius: 13px;
+  box-shadow: 0 12px 35px rgba(20,50,38,.16);
+  pointer-events: auto;
+  animation: voxm-toast-enter .3s ease both;
+}
+
+.voxm-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.voxm-toast-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff0ed;
+  color: #dc5146;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.voxm-toast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.voxm-toast-text strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.voxm-toast-text p {
+  margin: 3px 0 0;
+  color: #718078;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.voxm-toast-close {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: #9aa49e;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.voxm-toast-progress {
+  height: 4px;
+  width: 100%;
+  transform-origin: right;
+  background: linear-gradient(90deg,#45d483,#269ee8,#a34bd5,#ed4774);
+  animation: voxm-toast-shrink var(--toast-duration,4000ms) linear forwards;
+}
+
+.voxm-toast-success .voxm-toast-icon {
+  color: #168653;
+  background: #e8f7ef;
+}
+
+.voxm-toast-warning .voxm-toast-icon {
+  color: #bd791b;
+  background: #fff5df;
+}
+
+.voxm-toast-info .voxm-toast-icon {
+  color: #2879b9;
+  background: #eaf4fc;
+}
+
+@keyframes voxm-toast-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes voxm-toast-enter {
+  from { opacity: 0; transform: translateX(25px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width:600px) {
+  .voxm-toast-container {
+    top: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+}

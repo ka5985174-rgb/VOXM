@@ -1,0 +1,101 @@
+.inner-page { min-height: 100vh; background: #f7faff; color: #142746; }
+.inner-header {
+  height: 78px; background: white; padding: 0 7%; display: flex;
+  justify-content: space-between; align-items: center;
+  box-shadow: 0 4px 20px #09265b0d;
+}
+.inner-logo { color: #0753bd; font-size: 25px; font-weight: 900; direction: ltr; }
+.inner-logo span { color: #09265b; font-size: 19px; }
+.inner-header nav { display: flex; gap: 25px; font-size: 13px; font-weight: 700; }
+.inner-header nav a:hover { color: #0753bd; }
+.page-heading { text-align: center; padding: 65px 15px 35px; }
+.page-heading > span { color: #0753bd; font-size: 12px; letter-spacing: 3px; }
+.page-heading h1 { color: #09265b; font-size: 34px; margin: 10px; }
+.page-heading h1 b { color: #0753bd; }
+.page-heading p { color: #8292a8; font-size: 13px; }
+.filter-box {
+  max-width: 1000px; margin: auto; padding: 20px; background: white;
+  border: 1px solid #e2eaf5; border-radius: 15px; display: grid;
+  grid-template-columns: 2fr 1fr 1fr; gap: 12px;
+}
+.filter-box input,.filter-box select {
+  min-width: 0; padding: 13px; border: 1px solid #dce6f3;
+  border-radius: 9px; background: #fafcff; outline: none; font-size: 12px;
+}
+.results-count { max-width: 1000px; margin: 25px auto 15px; font-size: 12px; color: #8091a9; }
+.results-count b { color: #0753bd; }
+.listing-grid {
+  max-width: 1000px; margin: auto; display: grid;
+  grid-template-columns: repeat(3,1fr); gap: 20px; padding-bottom: 70px;
+}
+.listing-card { background: white; border: 1px solid #e2eaf5; border-radius: 15px; overflow: hidden; }
+.listing-image { height: 155px; display: grid; place-items: center; position: relative; }
+.listing-image > span { font-size: 65px; }
+.listing-image small { position: absolute; top: 12px; right: 12px; background: white; border-radius: 20px; padding: 5px 10px; font-size: 10px; color: #0753bd; }
+.blue { background: linear-gradient(135deg,#b9d9ff,#2366c2); }
+.purple { background: linear-gradient(135deg,#e5d4ff,#8361c7); }
+.silver { background: linear-gradient(135deg,#edf3fa,#aabdd5); }
+.listing-info { padding: 18px; }
+.muted { color: #93a1b4; font-size: 11px; }
+.listing-info h3 { margin: 7px 0; color: #09265b; }
+.listing-info p { font-size: 12px; color: #71839d; }
+.listing-price { display: flex; gap: 12px; align-items: center; margin: 15px 0; }
+.listing-price b { color: #0753bd; font-size: 18px; }
+.listing-price del { color: #aab3c0; font-size: 11px; }
+.details-link {
+  display: block; background: linear-gradient(110deg,#087be8,#063da8);
+  color: white; padding: 12px; text-align: center; border-radius: 9px;
+  font-size: 12px; font-weight: 800; margin-top: 15px;
+}
+.empty { grid-column: 1/-1; text-align: center; padding: 50px; }
+.inner-footer { background: #09265b; color: #c5d5ea; text-align: center; padding: 22px; font-size: 11px; }
+.detail-layout { max-width: 1100px; margin: 50px auto; display: grid; grid-template-columns: 1fr 330px; gap: 30px; padding: 0 20px; }
+.detail-main,.purchase-card { background: white; border: 1px solid #e3ebf6; border-radius: 17px; padding: 25px; }
+.detail-main h1 { font-size: 34px; color: #09265b; }
+.detail-main h2 { color: #0753bd; margin-top: 30px; }
+.detail-main p { color: #71839d; line-height: 2; font-size: 14px; }
+.course-tag { color: #0753bd; background: #eaf3ff; padding: 7px 15px; border-radius: 20px; font-size: 11px; }
+.detail-art { height: 230px; border-radius: 15px; display: grid; place-items: center; font-size: 100px; margin: 20px 0; }
+.detail-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.detail-stats div { background: #f0f6ff; border-radius: 10px; padding: 15px; text-align: center; display: flex; flex-direction: column; }
+.detail-stats b { color: #0753bd; }
+.detail-stats span { font-size: 10px; color: #8292a8; }
+.lesson-row { display: flex; justify-content: space-between; padding: 16px; border: 1px solid #e5edf7; border-radius: 10px; margin: 10px 0; font-size: 12px; }
+.lesson-row b { color: #0753bd; }
+.purchase-card { height: fit-content; position: sticky; top: 100px; }
+.purchase-card h3 { color: #09265b; }
+.purchase-card h2 { color: #0753bd; display: inline-block; margin-left: 10px; }
+.purchase-card > del { color: #9baabd; font-size: 12px; }
+.purchase-card p { font-size: 12px; color: #657993; }
+.small-art { height: 130px; font-size: 65px; }
+.secondary-link { display: block; text-align: center; margin-top: 15px; color: #0753bd; font-size: 11px; }
+.auth-page {
+  min-height: 100vh; padding: 35px 15px; display: flex;
+  align-items: center; flex-direction: column;
+  background: radial-gradient(circle at top,#dcecff,#f7faff 60%);
+}
+.auth-logo { color: #0753bd; font-size: 25px; font-weight: 900; direction: ltr; }
+.auth-logo span { color: #09265b; }
+.auth-card {
+  width: 100%; max-width: 440px; margin-top: 25px; padding: 35px;
+  background: white; border: 1px solid #e0eafa; border-radius: 20px;
+  box-shadow: 0 15px 45px #09265b12; text-align: center;
+}
+.auth-symbol { width: 60px; height: 60px; display: grid; place-items: center; margin: auto; background: linear-gradient(145deg,#19aaff,#0644a8); color: white; border-radius: 18px; font-size: 32px; font-weight: 900; }
+.auth-card h1 { color: #09265b; font-size: 25px; }
+.auth-card > p { color: #8795a9; font-size: 12px; margin-bottom: 25px; }
+.auth-card input { display: block; width: 100%; padding: 14px; margin: 12px 0; border: 1px solid #dce6f3; border-radius: 9px; outline: none; font-size: 12px; }
+.auth-card input:focus { border-color: #0753bd; }
+.auth-card button { width: 100%; padding: 14px; border: 0; border-radius: 9px; color: white; background: linear-gradient(110deg,#087be8,#063da8); font-weight: 800; cursor: pointer; margin-top: 10px; }
+.auth-switch { font-size: 12px; color: #8292a8; margin-top: 22px; }
+.auth-switch a,.back-home { color: #0753bd; font-weight: 800; }
+.back-home { display: block; font-size: 12px; margin-top: 20px; }
+@media(max-width:750px) {
+  .inner-header { padding: 0 4%; }
+  .inner-header nav { gap: 12px; font-size: 10px; }
+  .filter-box { margin: 0 15px; grid-template-columns: 1fr; }
+  .listing-grid { grid-template-columns: 1fr; margin: 0 15px; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .purchase-card { position: static; }
+  .page-heading h1 { font-size: 27px; }
+}

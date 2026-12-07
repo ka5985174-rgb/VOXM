@@ -1,0 +1,2697 @@
+/* VOXM Home hero photo
+   Scoped to the home hero only; does not alter shared App.css styles. */
+
+.hero-art.voxm-teacher-art {
+  width: min(43vw, 470px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  display: block;
+  position: relative;
+  flex: 0 1 470px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.voxm-teacher-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 8px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.98), rgba(229,242,235,.96));
+  border: 1px solid rgba(18,107,79,.18);
+  box-shadow:
+    0 22px 55px rgba(11,73,56,.16),
+    0 7px 20px rgba(244,119,33,.10);
+}
+
+.voxm-teacher-frame::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(244,119,33,.34);
+  border-radius: 23px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.voxm-teacher-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 23px;
+  background: #fff;
+}
+
+.voxm-photo-accent {
+  position: absolute;
+  z-index: 2;
+  width: 72px;
+  height: 6px;
+  bottom: 16px;
+  right: 50%;
+  transform: translateX(50%);
+  border-radius: 99px;
+  background: linear-gradient(90deg, #126B4F 0 58%, #F47721 58% 100%);
+  box-shadow: 0 2px 8px rgba(11,73,56,.12);
+}
+
+@media (max-width: 900px) {
+  .hero-art.voxm-teacher-art {
+    width: min(44vw, 390px);
+    flex-basis: min(44vw, 390px);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-art.voxm-teacher-art {
+    width: min(82vw, 360px);
+    flex: 0 1 min(82vw, 360px);
+    margin-inline: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .voxm-teacher-frame {
+    border-radius: 24px;
+    padding: 6px;
+  }
+
+  .voxm-teacher-frame::before {
+    inset: 7px;
+    border-radius: 18px;
+  }
+
+  .voxm-teacher-photo {
+    border-radius: 18px;
+  }
+}
+
+/* VOXM - إزالة الإطار والخلفية البيضاء حول صورة المستر */
+.voxm-teacher-frame {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.voxm-teacher-frame::before,
+.voxm-photo-accent {
+  display: none !important;
+}
+
+.voxm-teacher-photo {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+/* VOXM - Feature cards icon polish */
+.features-grid .feature-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.features-grid .feature-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+.features-grid .feature-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: linear-gradient(145deg, var(--soft), var(--surface));
+  color: var(--primary);
+  transition: transform .25s ease, background .25s ease;
+}
+.features-grid .feature-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+}
+.features-grid .feature-card:hover .feature-icon {
+  transform: translateY(-3px) rotate(-4deg);
+  background: var(--success-bg, var(--soft));
+}
+@media (max-width: 720px) {
+  .features-grid .feature-card {
+    padding: 20px 15px;
+  }
+  .features-grid .feature-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+/* VOXM - Premium course image design */
+.courses-grid .course-card {
+  overflow: hidden;
+  border-radius: 20px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.courses-grid .course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, .10);
+}
+
+.courses-grid .course-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #123f35, #65c6a0);
+}
+
+.courses-grid .course-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.courses-grid .course-card:hover .course-image img {
+  transform: scale(1.05);
+}
+
+.courses-grid .course-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.courses-grid .course-image small {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.93);
+  color: #174d3d;
+  font-weight: 800;
+  font-size: 11px;
+}
+/* VOXM PREMIUM HOME — Green & Orange */
+.site.mandora-home {
+  --voxm-orange: #F47721;
+}
+
+.site.mandora-home .hero {
+  isolation: isolate;
+}
+
+.site.mandora-home .hero-label {
+  border-color: color-mix(in srgb, var(--secondary) 35%, var(--border));
+  box-shadow: 0 6px 22px rgba(244,119,33,.08);
+}
+
+.site.mandora-home .hero-label i {
+  background: var(--secondary);
+}
+
+.site.mandora-home .hero h1 span {
+  color: var(--secondary);
+}
+
+.site.mandora-home .primary-btn {
+  background: linear-gradient(115deg, var(--secondary), #E85D12);
+  color: #fff;
+}
+
+.site.mandora-home .grade-card,
+.site.mandora-home .course-card,
+.site.mandora-home .feature-card {
+  box-shadow: 0 8px 28px rgba(15,65,48,.055);
+}
+
+.site.mandora-home .grade-card:hover,
+.site.mandora-home .course-card:hover,
+.site.mandora-home .feature-card:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 16px 34px rgba(15,65,48,.11);
+}
+
+.site.mandora-home .grade-number {
+  color: var(--secondary);
+}
+
+.site.mandora-home .grade-arrow {
+  color: var(--secondary);
+}
+
+.site.mandora-home .course-btn {
+  border-color: color-mix(in srgb, var(--secondary) 45%, var(--border));
+}
+
+.site.mandora-home .course-btn:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: #fff;
+}
+
+.site.mandora-home .section-heading h2 em {
+  color: var(--secondary);
+}
+
+.site.mandora-home .cta-section {
+  background: linear-gradient(115deg, var(--primary-dark), var(--primary));
+  border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+  box-shadow: 0 18px 45px rgba(11,73,56,.16);
+}
+
+.site.mandora-home .cta-section:after {
+  content: "VOXM";
+  font-size: 110px;
+  left: 25%;
+  top: 5px;
+  letter-spacing: 5px;
+}
+
+.site.mandora-home .cta-button {
+  border: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+
+.site.mandora-home .cta-button:hover {
+  background: var(--secondary);
+  color: #fff;
+}
+
+.site.mandora-home .text-link,
+.site.mandora-home .course-bottom > b {
+  color: var(--secondary);
+}
+
+.site.mandora-home :focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .site.mandora-home .cta-section:after {
+    font-size: 76px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+}
+
+
+/* VOXM COMMUNITY SECTION */
+.site.mandora-home .community-section {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+.site.mandora-home .community-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 900px;
+  margin: 30px auto 0;
+}
+.site.mandora-home .community-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(15,65,48,.055);
+}
+.site.mandora-home .community-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--secondary) 13%, transparent);
+  color: var(--secondary);
+  font-size: 30px;
+}
+.site.mandora-home .community-card h3 {
+  margin: 15px 0 8px;
+}
+.site.mandora-home .community-card p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+.site.mandora-home .community-card .primary-btn {
+  display: inline-flex;
+  margin-top: 12px;
+}
+.site.mandora-home .community-coming {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 12%, transparent);
+  font-weight: 700;
+}
+@media (max-width: 650px) {
+  .site.mandora-home .community-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* VOXM-REFERENCE-REDESIGN-V1 */
+
+/* الخلفية والهوية */
+.site.mandora-home {
+  --voxm-beige: #f5f0e6;
+  --voxm-green: #176b50;
+  --voxm-green-deep: #104b3b;
+  --voxm-orange: #f47721;
+  background: var(--bg, #f8f6f0);
+  overflow: hidden;
+}
+
+.site.mandora-home main {
+  overflow: hidden;
+}
+
+.site.mandora-home .section {
+  position: relative;
+}
+
+/* شريط التنقل */
+.site.mandora-home .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface, #fff) 91%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: 0 5px 25px rgba(20, 65, 48, .045);
+}
+
+.site.mandora-home .brand-image {
+  max-width: 155px;
+  object-fit: contain;
+}
+
+.site.mandora-home .nav-links a {
+  transition: color .2s ease;
+  font-weight: 700;
+}
+
+.site.mandora-home .nav-links a:hover {
+  color: var(--secondary);
+}
+
+.site.mandora-home .login-btn,
+.site.mandora-home .register-btn,
+.site.mandora-home .primary-btn {
+  border-radius: 13px;
+  font-weight: 800;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.site.mandora-home .register-btn,
+.site.mandora-home .primary-btn {
+  background: linear-gradient(120deg, #f47721, #e85d12);
+  box-shadow: 0 8px 20px rgba(244,119,33,.18);
+}
+
+.site.mandora-home .register-btn:hover,
+.site.mandora-home .primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(244,119,33,.25);
+}
+
+/* الواجهة الرئيسية */
+.site.mandora-home .hero {
+  min-height: 590px;
+  padding: 75px clamp(22px, 7vw, 100px);
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(244,119,33,.13), transparent 28%),
+    radial-gradient(ellipse at 88% 78%, rgba(23,107,80,.13), transparent 32%),
+    linear-gradient(120deg, #f8f3e9, #f1eee3);
+  border-radius: 0 0 55px 55px;
+  position: relative;
+  isolation: isolate;
+}
+
+.site.mandora-home .hero::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 2px solid rgba(23,107,80,.12);
+  border-radius: 50%;
+  left: -100px;
+  top: -120px;
+  z-index: -1;
+}
+
+.site.mandora-home .hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 25px solid rgba(244,119,33,.10);
+  border-radius: 50%;
+  right: 42%;
+  bottom: -100px;
+  z-index: -1;
+}
+
+.site.mandora-home .hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 610px;
+}
+
+.site.mandora-home .hero h1 {
+  color: #164c3c;
+  font-size: clamp(38px, 5vw, 66px);
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.site.mandora-home .hero h1 span {
+  color: #f47721;
+}
+
+.site.mandora-home .hero-content > p {
+  color: #53665d;
+  font-size: 17px;
+  line-height: 2;
+  max-width: 540px;
+}
+
+.site.mandora-home .hero-art.voxm-teacher-art {
+  width: min(43vw, 490px);
+  flex-basis: 490px;
+  z-index: 2;
+}
+
+.site.mandora-home .voxm-teacher-photo {
+  object-fit: contain;
+  filter: drop-shadow(0 18px 25px rgba(24,70,52,.12));
+}
+
+.site.mandora-home .hero-decoration {
+  border-radius: 50%;
+  opacity: .7;
+}
+
+.site.mandora-home .decoration-one {
+  background: #f47721;
+  opacity: .12;
+}
+
+.site.mandora-home .decoration-two {
+  background: #176b50;
+  opacity: .10;
+}
+
+.site.mandora-home .hero-trust {
+  color: #527064;
+  font-weight: 700;
+}
+
+/* عناوين الأقسام */
+.site.mandora-home .section-heading {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.site.mandora-home .section-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 17px;
+  border-radius: 30px;
+  color: #176b50;
+  background: rgba(23,107,80,.09);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.site.mandora-home .section-heading h2 {
+  font-size: clamp(27px, 3.5vw, 42px);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.site.mandora-home .section-heading p {
+  line-height: 2;
+  color: var(--muted);
+}
+
+/* الصفوف الدراسية */
+.site.mandora-home .grades-section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.site.mandora-home .grades-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 38px;
+}
+
+.site.mandora-home .grade-card {
+  position: relative;
+  min-height: 225px;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 0;
+  border-radius: 25px;
+  color: #fff;
+  background: linear-gradient(140deg, #176b50, #104b3b);
+  box-shadow: 0 15px 35px rgba(16,75,59,.13);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.site.mandora-home .grade-card::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  left: -50px;
+  bottom: -80px;
+  border: 25px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+}
+
+.site.mandora-home .grade-card.grade-violet {
+  background: linear-gradient(140deg, #287c67, #145541);
+}
+
+.site.mandora-home .grade-card.grade-gold {
+  background: linear-gradient(140deg, #f47721, #d95d15);
+}
+
+.site.mandora-home .grade-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(16,75,59,.20);
+}
+
+.site.mandora-home .grade-number {
+  color: rgba(255,255,255,.65);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.site.mandora-home .grade-icon {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  font-size: 42px;
+  opacity: .95;
+}
+
+.site.mandora-home .grade-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.site.mandora-home .grade-copy h3 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.site.mandora-home .grade-copy p {
+  color: rgba(255,255,255,.82);
+  line-height: 1.8;
+}
+
+.site.mandora-home .grade-arrow {
+  color: #fff;
+  font-size: 24px;
+}
+
+/* الكورسات */
+.site.mandora-home .courses-section {
+  padding: 75px clamp(18px, 5vw, 70px);
+  background: #f5f0e6;
+  border-radius: 45px;
+}
+
+.site.mandora-home .courses-section .section-heading .eyebrow {
+  color: #fff;
+  background: #f47721;
+}
+
+.site.mandora-home .courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+  margin-top: 38px;
+}
+
+.site.mandora-home .course-card {
+  background: #fff;
+  border: 1px solid rgba(23,107,80,.09);
+  border-radius: 23px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(30,65,48,.07);
+}
+
+.site.mandora-home .course-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 38px rgba(30,65,48,.13);
+}
+
+.site.mandora-home .course-image {
+  height: 205px;
+}
+
+.site.mandora-home .course-info {
+  padding: 22px;
+}
+
+.site.mandora-home .course-grade {
+  color: #176b50;
+  font-weight: 800;
+}
+
+.site.mandora-home .course-info h3 {
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.site.mandora-home .course-bottom {
+  border-top: 1px solid #edf0eb;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+/* المميزات والمجتمع */
+.site.mandora-home .features-section,
+.site.mandora-home .community-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.site.mandora-home .feature-card,
+.site.mandora-home .community-card {
+  border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
+  border-radius: 24px;
+  background: var(--surface, #fff);
+  box-shadow: 0 10px 30px rgba(20,65,48,.055);
+}
+
+.site.mandora-home .feature-card:hover,
+.site.mandora-home .community-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 17px 35px rgba(20,65,48,.11);
+}
+
+.site.mandora-home .community-card {
+  padding: 32px;
+}
+
+/* الدعوة للتسجيل */
+.site.mandora-home .cta-section {
+  margin: 25px clamp(15px, 5vw, 70px);
+  padding: 48px;
+  border-radius: 30px;
+}
+
+.site.mandora-home .cta-section h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 900;
+}
+
+/* الأسئلة الشائعة */
+.site.mandora-home .faq-section {
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.site.mandora-home .faq-item {
+  border-radius: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface, #fff);
+  overflow: hidden;
+}
+
+.site.mandora-home .faq-item > button {
+  padding: 19px 22px;
+  font-weight: 800;
+}
+
+.site.mandora-home .faq-item.active {
+  border-color: color-mix(in srgb, var(--secondary) 40%, var(--border));
+}
+
+/* الفوتر */
+.site.mandora-home .footer {
+  border-radius: 35px 35px 0 0;
+  overflow: hidden;
+}
+
+.site.mandora-home .footer-brand .brand-image {
+  width: 150px;
+}
+
+/* الشاشات المتوسطة */
+@media (max-width: 900px) {
+  .site.mandora-home .hero {
+    min-height: 0;
+    padding: 55px 30px 75px;
+  }
+
+  .site.mandora-home .grades-grid,
+  .site.mandora-home .courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site.mandora-home .hero-art.voxm-teacher-art {
+    width: min(40vw, 350px);
+    flex-basis: min(40vw, 350px);
+  }
+}
+
+/* الموبايل */
+@media (max-width: 680px) {
+  .site.mandora-home .navbar {
+    padding-inline: 14px;
+  }
+
+  .site.mandora-home .brand-image {
+    max-width: 115px;
+  }
+
+  .site.mandora-home .hero {
+    padding: 42px 20px 65px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+  }
+
+  .site.mandora-home .hero-content {
+    margin-inline: auto;
+  }
+
+  .site.mandora-home .hero h1 {
+    font-size: 38px;
+  }
+
+  .site.mandora-home .hero-content > p {
+    font-size: 15px;
+  }
+
+  .site.mandora-home .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .site.mandora-home .hero-trust {
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .site.mandora-home .hero-art.voxm-teacher-art {
+    width: min(82vw, 340px);
+    flex-basis: min(82vw, 340px);
+    margin: 30px auto 0;
+  }
+
+  .site.mandora-home .grades-section,
+  .site.mandora-home .features-section,
+  .site.mandora-home .community-section,
+  .site.mandora-home .faq-section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .site.mandora-home .grades-grid,
+  .site.mandora-home .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .site.mandora-home .grade-card {
+    min-height: 190px;
+  }
+
+  .site.mandora-home .courses-section {
+    padding: 48px 16px;
+    border-radius: 28px;
+  }
+
+  .site.mandora-home .cta-section {
+    margin: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 23px;
+  }
+
+  .site.mandora-home .cta-button {
+    display: inline-flex;
+    margin-top: 15px;
+  }
+
+  .site.mandora-home .community-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .site.mandora-home *,
+  .site.mandora-home *::before,
+  .site.mandora-home *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+/* VOXM - Stack grade cards vertically */
+.site.mandora-home .grades-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 18px;
+}
+
+
+/* VOXM - Compact vertical grade cards */
+.site.mandora-home .grades-grid {
+  max-width: 950px !important;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+
+.site.mandora-home .grades-grid .grade-card {
+  width: 100%;
+  height: 180px !important;
+  min-height: 180px !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .site.mandora-home .grades-grid {
+    max-width: 100%;
+  }
+
+  .site.mandora-home .grades-grid .grade-card {
+    height: 145px !important;
+    min-height: 145px !important;
+  }
+}
+
+
+/* VOXM - Compact grade cards */
+.site.mandora-home .grades-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 850px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  gap: 14px !important;
+}
+
+.site.mandora-home .grades-grid .grade-card {
+  height: 170px !important;
+  min-height: 170px !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  background-size: 100% 100% !important;
+}
+
+@media (max-width: 600px) {
+  .site.mandora-home .grades-grid .grade-card {
+    height: 125px !important;
+    min-height: 125px !important;
+  }
+}
+
+
+/* VOXM - Exact grade card dimensions */
+.site.mandora-home .grades-grid {
+  display: grid !important;
+  grid-template-columns: 300px !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  max-width: 100% !important;
+}
+
+.site.mandora-home .grades-grid .grade-card {
+  width: 300px !important;
+  max-width: 100% !important;
+  height: 200px !important;
+  min-height: 200px !important;
+  aspect-ratio: auto !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+
+
+/* VOXM COURSE CAROUSEL */
+.site.mandora-home .course-carousel {
+  width: min(100%, 760px);
+  margin: 38px auto 0;
+}
+
+.site.mandora-home .course-carousel-frame {
+  padding: 7px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #f47721 0%, #ffc66b 48%, #e98a2c 100%);
+  box-shadow: 0 18px 42px rgba(180, 100, 28, .16);
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 300px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+  animation: voxmCourseReveal .45s ease both;
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  height: 100%;
+  min-height: 300px;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+}
+
+.site.mandora-home .course-carousel-frame .course-info h3 {
+  margin: 12px 0;
+  color: #173f34;
+}
+
+.site.mandora-home .course-carousel-frame .course-bottom {
+  margin-top: 22px;
+}
+
+.site.mandora-home .course-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.site.mandora-home .course-carousel-arrow {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #f47721;
+  color: #fff;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.site.mandora-home .course-carousel-arrow:hover {
+  background: #d96316;
+  transform: scale(1.08);
+}
+
+.site.mandora-home .course-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.site.mandora-home .course-carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #d5c8b8;
+  cursor: pointer;
+  transition: width .25s ease, background .25s ease;
+}
+
+.site.mandora-home .course-carousel-dot.active {
+  width: 26px;
+  background: #f47721;
+}
+
+.site.mandora-home .course-carousel-counter {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@keyframes voxmCourseReveal {
+  from { opacity: .45; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel-frame .course-card {
+    grid-template-columns: 1fr;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 205px;
+    min-height: 205px;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info {
+    padding: 20px;
+  }
+
+  .site.mandora-home .course-carousel-controls {
+    gap: 16px;
+  }
+}
+
+/* VOXM CAROUSEL IMAGE FIX */
+.site.mandora-home .course-carousel {
+  width: min(100%, 900px);
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 320px;
+  height: 320px;
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  position: relative;
+  width: 100%;
+  height: 320px !important;
+  min-height: 320px !important;
+  max-height: 320px;
+  overflow: hidden;
+  background: #f5f0e6;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: cover !important;
+  object-position: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel-frame .course-card {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 205px !important;
+    min-height: 205px !important;
+    max-height: 205px;
+  }
+}
+
+/* VOXM CAROUSEL STACK LAYOUT */
+.site.mandora-home .course-carousel-frame .course-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  width: 100% !important;
+  height: 260px !important;
+  min-height: 260px !important;
+  max-height: 260px !important;
+  flex: none !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  width: 100%;
+  min-height: 230px;
+  padding: 26px !important;
+  text-align: center;
+  align-items: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+  }
+}
+
+/* VOXM COMPACT CAROUSEL */
+.site.mandora-home .course-carousel {
+  width: min(100%, 620px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site.mandora-home .course-carousel-frame {
+  padding: 5px;
+  border-radius: 23px;
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  border-radius: 19px;
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  height: 190px !important;
+  min-height: 190px !important;
+  max-height: 190px !important;
+  background: #111 !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  min-height: 0;
+  padding: 17px 22px !important;
+  gap: 5px;
+}
+
+.site.mandora-home .course-carousel-frame .course-info h3 {
+  margin: 5px 0;
+  font-size: 20px;
+}
+
+.site.mandora-home .course-carousel-frame .course-bottom {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.site.mandora-home .course-carousel-controls {
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel {
+    width: min(100%, 420px);
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 175px !important;
+    min-height: 175px !important;
+    max-height: 175px !important;
+  }
+}
+
+/* VOXM ORANGE SHOWCASE PANEL */
+.site.mandora-home .course-carousel {
+  width: min(100%, 620px);
+  margin: 38px auto 0;
+}
+
+.site.mandora-home .course-carousel-frame {
+  padding: 20px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #f47721 0%, #ffb52e 52%, #f47721 100%) !important;
+  box-shadow: 0 15px 35px rgba(180, 100, 28, .20);
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  width: 100%;
+  border-radius: 13px !important;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(70, 40, 10, .12);
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  height: 190px !important;
+  min-height: 190px !important;
+  max-height: 190px !important;
+  background: #111 !important;
+  border-radius: 10px 10px 0 0;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  padding: 16px 20px !important;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel-frame {
+    padding: 12px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 165px !important;
+    min-height: 165px !important;
+    max-height: 165px !important;
+  }
+}
+
+/* VOXM FINAL COURSE DESIGN - REFERENCE MATCH */
+.site.mandora-home .course-carousel {
+  width: min(100%, 570px);
+  margin: 35px auto 0;
+}
+
+.site.mandora-home .course-carousel-frame {
+  position: relative;
+  padding: 17px 17px 52px !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #f47718, #ffb51c, #f99b16) !important;
+  box-shadow: 0 14px 30px rgba(160, 92, 20, .20);
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #fff !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.10);
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  width: 100% !important;
+  height: 200px !important;
+  min-height: 200px !important;
+  max-height: 200px !important;
+  flex: none !important;
+  background: #111 !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 225px;
+  padding: 18px 24px !important;
+  text-align: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-info h3 {
+  margin: 7px 0;
+  font-size: 23px;
+}
+
+.site.mandora-home .course-carousel-frame .course-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.site.mandora-home .course-carousel-controls {
+  position: relative;
+  z-index: 3;
+  height: 22px;
+  margin-top: -37px !important;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.site.mandora-home .course-carousel-arrow {
+  display: none !important;
+}
+
+.site.mandora-home .course-carousel-dots {
+  gap: 8px;
+}
+
+.site.mandora-home .course-carousel-dot {
+  width: 9px;
+  height: 9px;
+  background: rgba(255,255,255,.55);
+}
+
+.site.mandora-home .course-carousel-dot.active {
+  width: 23px;
+  background: #fff;
+}
+
+.site.mandora-home .course-carousel-counter {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel {
+    width: min(100%, 390px);
+  }
+
+  .site.mandora-home .course-carousel-frame {
+    padding: 13px 13px 48px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 175px !important;
+    min-height: 175px !important;
+    max-height: 175px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info {
+    min-height: 205px;
+    padding: 15px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info h3 {
+    font-size: 20px;
+  }
+}
+
+/* VOXM FINAL COURSE DESIGN - REFERENCE MATCH */
+.site.mandora-home .course-carousel {
+  width: min(100%, 570px);
+  margin: 35px auto 0;
+}
+
+.site.mandora-home .course-carousel-frame {
+  position: relative;
+  padding: 17px 17px 52px !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #f47718, #ffb51c, #f99b16) !important;
+  box-shadow: 0 14px 30px rgba(160, 92, 20, .20);
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #fff !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.10);
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  width: 100% !important;
+  height: 200px !important;
+  min-height: 200px !important;
+  max-height: 200px !important;
+  flex: none !important;
+  background: #111 !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 225px;
+  padding: 18px 24px !important;
+  text-align: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-info h3 {
+  margin: 7px 0;
+  font-size: 23px;
+}
+
+.site.mandora-home .course-carousel-frame .course-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.site.mandora-home .course-carousel-controls {
+  position: relative;
+  z-index: 3;
+  height: 22px;
+  margin-top: -37px !important;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.site.mandora-home .course-carousel-arrow {
+  display: none !important;
+}
+
+.site.mandora-home .course-carousel-dots {
+  gap: 8px;
+}
+
+.site.mandora-home .course-carousel-dot {
+  width: 9px;
+  height: 9px;
+  background: rgba(255,255,255,.55);
+}
+
+.site.mandora-home .course-carousel-dot.active {
+  width: 23px;
+  background: #fff;
+}
+
+.site.mandora-home .course-carousel-counter {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .course-carousel {
+    width: min(100%, 390px);
+  }
+
+  .site.mandora-home .course-carousel-frame {
+    padding: 13px 13px 48px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 175px !important;
+    min-height: 175px !important;
+    max-height: 175px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info {
+    min-height: 205px;
+    padding: 15px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info h3 {
+    font-size: 20px;
+  }
+}
+
+/* VOXM FULL SUGGESTED COURSES SECTION */
+.site.mandora-home .courses-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 65px clamp(18px, 5vw, 70px) 75px !important;
+  border-radius: 0 !important;
+  background: linear-gradient(
+    110deg,
+    #fff8bd 0%,
+    #ffedc9 42%,
+    #ffd9ca 100%
+  ) !important;
+}
+
+.site.mandora-home .courses-section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 19%;
+  left: 0;
+  width: 100%;
+  height: 61%;
+  opacity: .40;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Cg fill='none' stroke='%23b99570' stroke-width='2.2' stroke-opacity='.38'%3E%3Cpath d='M0 90 C35 12 55 12 90 90 S145 168 180 90 S225 12 260 90'/%3E%3Cpath d='M0 90 C35 168 55 168 90 90 S145 12 180 90 S225 168 260 90'/%3E%3Cpath d='M130 0 C80 35 80 55 130 90 C180 125 180 145 130 180'/%3E%3Cpath d='M130 0 C180 35 180 55 130 90 C80 125 80 145 130 180'/%3E%3Ccircle cx='130' cy='90' r='25'/%3E%3Ccircle cx='130' cy='90' r='42'/%3E%3Cpath d='M0 0 Q65 45 0 90 Q65 135 0 180 M260 0 Q195 45 260 90 Q195 135 260 180'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 180px;
+  background-repeat: repeat;
+}
+
+.site.mandora-home .courses-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.site.mandora-home .courses-section .section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.site.mandora-home .courses-section .section-heading h2 {
+  color: #202020;
+}
+
+.site.mandora-home .courses-section .section-heading h2 em {
+  color: #e97825;
+  font-style: normal;
+}
+
+.site.mandora-home .courses-section .section-heading p {
+  max-width: 470px;
+  margin: 14px auto 0;
+  line-height: 1.9;
+  color: #51483d;
+}
+
+.site.mandora-home .course-carousel {
+  position: relative;
+  width: min(100%, 570px);
+  margin: 35px auto 0;
+}
+
+.site.mandora-home .course-carousel-frame {
+  padding: 17px 17px 48px !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #f47718, #ffb51c, #f99b16) !important;
+  box-shadow: 0 14px 30px rgba(160, 92, 20, .20);
+}
+
+.site.mandora-home .course-carousel-frame .course-card {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #fff !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image {
+  width: 100% !important;
+  height: 200px !important;
+  min-height: 200px !important;
+  max-height: 200px !important;
+  flex: none !important;
+  background: #111 !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.site.mandora-home .course-carousel-frame .course-info {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 18px 24px !important;
+  text-align: center;
+}
+
+.site.mandora-home .course-carousel-frame .course-info h3 {
+  margin: 7px 0;
+  font-size: 23px;
+}
+
+.site.mandora-home .course-carousel-frame .course-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.site.mandora-home .course-carousel-controls {
+  position: relative;
+  z-index: 2;
+  margin-top: -38px !important;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.site.mandora-home .course-carousel-arrow {
+  width: 30px;
+  height: 30px;
+  background: transparent !important;
+  color: #fff !important;
+  border: 0;
+  box-shadow: none;
+  font-size: 27px;
+}
+
+.site.mandora-home .course-carousel-dots {
+  gap: 8px;
+}
+
+.site.mandora-home .course-carousel-dot {
+  width: 9px;
+  height: 9px;
+  background: rgba(255,255,255,.55);
+}
+
+.site.mandora-home .course-carousel-dot.active {
+  width: 23px;
+  background: #fff;
+}
+
+.site.mandora-home .course-carousel-counter {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .site.mandora-home .courses-section {
+    padding: 48px 14px 55px !important;
+  }
+
+  .site.mandora-home .course-carousel {
+    width: min(100%, 390px);
+  }
+
+  .site.mandora-home .course-carousel-frame {
+    padding: 13px 13px 46px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-image {
+    height: 175px !important;
+    min-height: 175px !important;
+    max-height: 175px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info {
+    min-height: 205px;
+    padding: 15px !important;
+  }
+
+  .site.mandora-home .course-carousel-frame .course-info h3 {
+    font-size: 20px;
+  }
+}
+
+/* VOXM - Staggered feature cards */
+.site.mandora-home .features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 28px;
+  row-gap: 26px;
+  direction: rtl;
+}
+
+.site.mandora-home .features-grid .feature-card:nth-child(even) {
+  transform: translateY(34px);
+}
+
+.site.mandora-home .features-grid .feature-card:nth-child(even):hover {
+  transform: translateY(28px);
+}
+
+.site.mandora-home .features-section {
+  padding-bottom: 125px;
+}
+
+@media (max-width: 650px) {
+  .site.mandora-home .features-grid {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+
+  .site.mandora-home .features-grid .feature-card:nth-child(even),
+  .site.mandora-home .features-grid .feature-card:nth-child(even):hover {
+    transform: none;
+  }
+
+  .site.mandora-home .features-section {
+    padding-bottom: 55px;
+  }
+}
+
+/* VOXM - Zain staggered feature cards */
+.site.mandora-home .features-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  direction: rtl;
+  align-items: start;
+  gap: 26px 30px;
+  max-width: 950px;
+  margin: 38px auto 65px;
+}
+
+.site.mandora-home .features-grid .feature-card {
+  font-family: 'Zain', sans-serif !important;
+  text-align: right;
+  padding: 27px;
+  min-height: 180px;
+  border-radius: 22px;
+}
+
+.site.mandora-home .features-grid .feature-card:nth-child(even) {
+  transform: translateY(35px);
+}
+
+.site.mandora-home .features-grid .feature-card:nth-child(even):hover {
+  transform: translateY(29px);
+}
+
+.site.mandora-home .features-grid .feature-card .feature-icon {
+  display: none !important;
+}
+
+.site.mandora-home .features-grid .feature-number {
+  display: block;
+  color: #ed812e;
+  font-family: 'Zain', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.site.mandora-home .features-grid .feature-card h3 {
+  font-family: 'Zain', sans-serif !important;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.site.mandora-home .features-grid .feature-card p {
+  font-family: 'Zain', sans-serif !important;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .site.mandora-home .features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+
+  .site.mandora-home .features-grid .feature-card:nth-child(even),
+  .site.mandora-home .features-grid .feature-card:nth-child(even):hover {
+    transform: none;
+  }
+}
+
+/* VOXM - Center vertical divider */
+@media (min-width: 651px) {
+  .site.mandora-home .features-grid {
+    position: relative;
+    column-gap: 64px !important;
+  }
+
+  .site.mandora-home .features-grid::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      #ed812e 12%,
+      #ed812e 88%,
+      transparent
+    );
+    border-radius: 5px;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .site.mandora-home .features-grid::before {
+    display: none;
+  }
+}
+
+/* VOXM - Remove feature card numbers */
+.site.mandora-home .features-grid .feature-number {
+  display: none !important;
+}
+
+
+/* VOXM - Final grade cards design */
+.site.mandora-home .grades-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 23px !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 38px auto 0 !important;
+  direction: rtl;
+}
+
+.site.mandora-home .grades-grid .grade-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 260px !important;
+  aspect-ratio: auto !important;
+  padding: 30px 20px !important;
+  background: #fff !important;
+  border: 1px solid rgba(23,107,80,.10) !important;
+  border-radius: 23px !important;
+  box-shadow: 0 12px 30px rgba(30,65,48,.07) !important;
+  text-align: center;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.site.mandora-home .grades-grid .grade-card::before {
+  display: none !important;
+}
+
+.site.mandora-home .grades-grid .grade-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 38px rgba(30,65,48,.13) !important;
+}
+
+.site.mandora-home .grades-grid .grade-number {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: #ed812e !important;
+  font-family: 'Zain', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.site.mandora-home .grades-grid .grade-icon {
+  position: static !important;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  background: #eaf5ef;
+  color: #176b50;
+  font-size: 42px;
+  opacity: 1;
+}
+
+.site.mandora-home .grades-grid .grade-violet .grade-icon {
+  background: #eaf5ef;
+}
+
+.site.mandora-home .grades-grid .grade-gold .grade-icon {
+  background: #fff0e5;
+}
+
+.site.mandora-home .grades-grid .grade-copy {
+  position: static;
+  z-index: 1;
+}
+
+.site.mandora-home .grades-grid .grade-copy h3 {
+  color: #176b50 !important;
+  font-family: 'Zain', sans-serif !important;
+  font-size: 23px;
+  font-weight: 900;
+  margin: 0 0 5px;
+}
+
+.site.mandora-home .grades-grid .grade-copy p {
+  color: #718078 !important;
+  font-family: 'Zain', sans-serif !important;
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.site.mandora-home .grades-grid .grade-arrow {
+  position: absolute;
+  bottom: 15px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eaf5ef;
+  color: #176b50 !important;
+  font-size: 21px;
+}
+
+.site.mandora-home .grades-grid .grade-gold .grade-arrow {
+  background: #fff0e5;
+  color: #ed812e !important;
+}
+
+@media (max-width: 900px) {
+  .site.mandora-home .grades-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .site.mandora-home .grades-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .site.mandora-home .grades-grid .grade-card {
+    min-height: 225px !important;
+  }
+}
+
+/* VOXM - Grade cards with photo banners */
+.site.mandora-home .grades-grid .grade-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  text-align: right !important;
+}
+
+.site.mandora-home .grades-grid .grade-number,
+.site.mandora-home .grades-grid .grade-icon {
+  display: none !important;
+}
+
+.site.mandora-home .grades-grid .grade-image {
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.site.mandora-home .grades-grid .grade-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.site.mandora-home .grades-grid .grade-card:hover .grade-image img {
+  transform: scale(1.04);
+}
+
+.site.mandora-home .grades-grid .grade-copy {
+  padding: 18px 20px 8px;
+  text-align: right;
+}
+
+.site.mandora-home .grades-grid .grade-copy h3 {
+  color: #183d31 !important;
+  font-size: 22px;
+}
+
+.site.mandora-home .grades-grid .grade-copy p {
+  color: #78847e !important;
+}
+
+.site.mandora-home .grades-grid .grade-arrow {
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 20px 18px;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #176b50 !important;
+  font-size: 17px !important;
+  font-weight: 800;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .site.mandora-home .grades-grid .grade-image {
+    height: 180px;
+  }
+}
+
+/* VOXM - Statics Hero Design */
+.site.mandora-home .hero {
+  position: relative !important;
+  isolation: isolate;
+  min-height: 570px;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 65px clamp(25px, 7vw, 100px) !important;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  background:
+    linear-gradient(90deg, rgba(10,35,25,.28), rgba(10,35,25,.78)),
+    url('/voxm-statics-hero.webp') center / cover no-repeat !important;
+}
+
+.site.mandora-home .hero-decoration,
+.site.mandora-home .hero-art.voxm-teacher-art {
+  display: none !important;
+}
+
+.site.mandora-home .hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 650px);
+  margin: 0 0 0 auto !important;
+  text-align: right !important;
+}
+
+.site.mandora-home .hero-content h1 {
+  color: #fff !important;
+  font-family: 'Zain', sans-serif !important;
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 900;
+  line-height: 1.25;
+  text-shadow: 0 3px 16px rgba(0,0,0,.4);
+}
+
+.site.mandora-home .hero-content h1 span {
+  color: #ff984d !important;
+}
+
+.site.mandora-home .hero-content > p,
+.site.mandora-home .hero-trust {
+  color: #fff !important;
+  font-size: 19px;
+  line-height: 1.9;
+  text-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+.site.mandora-home .hero-buttons {
+  justify-content: flex-start !important;
+}
+
+.site.mandora-home .hero .primary-btn {
+  background: #f47721 !important;
+  color: #fff !important;
+  border-radius: 12px;
+}
+
+.site.mandora-home .hero .outline-btn {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.8) !important;
+}
+
+.site.mandora-home .hero-stats,
+.site.mandora-home .stats-bar,
+.site.mandora-home .stats-section,
+.site.mandora-home .home-stats {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .site.mandora-home .hero {
+    min-height: 510px;
+    padding: 50px 22px !important;
+    background-position: center !important;
+  }
+
+  .site.mandora-home .hero-content {
+    width: 100%;
+  }
+
+  .site.mandora-home .hero-content h1 {
+    font-size: 39px;
+  }
+
+  .site.mandora-home .hero-content > p {
+    font-size: 17px;
+  }
+}
+
+/* VOXM - Centered Hero Content */
+.site.mandora-home .hero {
+  justify-content: center !important;
+}
+
+.site.mandora-home .hero-content {
+  margin: 0 auto !important;
+  text-align: center !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.site.mandora-home .hero-buttons {
+  justify-content: center !important;
+  width: 100%;
+}
+
+.site.mandora-home .hero-content > p {
+  text-align: center !important;
+}
+
+.site.mandora-home .hero-trust {
+  text-align: center !important;
+}
+
+/* VOXM - Main Hero Capsule Button */
+.site.mandora-home .hero .primary-btn {
+  min-width: 220px !important;
+  min-height: 64px !important;
+  padding: 16px 34px !important;
+  border-radius: 999px !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(244,119,33,.3);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.site.mandora-home .hero .primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(244,119,33,.4);
+}
+
+
+/* VOXM homepage refinements */
+.site.mandora-home .navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.6vw, 24px);
+  padding: 14px clamp(18px, 4vw, 56px);
+  z-index: 50;
+}
+
+.site.mandora-home .navbar > .brand {
+  flex: 0 0 auto;
+}
+
+.site.mandora-home .navbar .brand-image {
+  max-width: 165px;
+  max-height: 58px;
+}
+
+.site.mandora-home .home-nav-cluster {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.site.mandora-home .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.6vw, 25px);
+}
+
+.site.mandora-home .nav-links a {
+  color: var(--text);
+  font-family: 'Zain', sans-serif !important;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.site.mandora-home .nav-links a:hover {
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.site.mandora-home .nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.site.mandora-home .nav-actions .login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  color: var(--secondary);
+  background: transparent;
+  border: 1.5px solid var(--secondary);
+  border-radius: 12px;
+  font-family: 'Zain', sans-serif !important;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site.mandora-home .nav-actions .register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 10px 22px;
+  color: #fff;
+  background: #F47721;
+  border: 1px solid #F47721;
+  border-radius: 13px;
+  box-shadow: 0 6px 18px rgba(244,119,33,.22);
+  font-family: 'Zain', sans-serif !important;
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site.mandora-home .nav-actions .login-btn:hover,
+.site.mandora-home .nav-actions .register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(244,119,33,.25);
+}
+
+.site.mandora-home .menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.site.mandora-home .hero {
+  background-image:
+    linear-gradient(90deg, rgba(10,35,25,.48), rgba(10,35,25,.82)),
+    url('/voxm-statics-hero.webp') !important;
+}
+
+.site.mandora-home .hero-content h1 {
+  color: #fff !important;
+  font-family: 'Almarai', sans-serif !important;
+  font-size: clamp(36px, 5vw, 64px) !important;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.site.mandora-home .hero-content > p,
+.site.mandora-home .hero-trust {
+  color: #fff !important;
+  font-family: 'Zain', sans-serif !important;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.9;
+  text-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
+
+.site.mandora-home .hero .primary-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(244,119,33,.32);
+}
+
+.site.mandora-home .hero .primary-btn span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+@media (max-width: 1050px) {
+  .site.mandora-home .navbar {
+    gap: 12px;
+  }
+
+  .site.mandora-home .nav-links {
+    gap: 12px;
+  }
+
+  .site.mandora-home .nav-links a {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 850px) {
+  .site.mandora-home .navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .site.mandora-home .navbar > .brand {
+    grid-column: 1;
+  }
+
+  .site.mandora-home .menu-toggle {
+    display: inline-flex;
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .site.mandora-home .home-nav-cluster {
+    display: block;
+    position: static;
+  }
+
+  .site.mandora-home .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 12px;
+    left: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    z-index: 100;
+  }
+
+  .site.mandora-home .nav-links.show {
+    display: flex;
+  }
+
+  .site.mandora-home .nav-links a {
+    padding: 12px 14px;
+    font-size: 18px;
+    border-radius: 9px;
+  }
+
+  .site.mandora-home .nav-links a:hover {
+    background: var(--soft);
+    transform: none;
+  }
+
+  .site.mandora-home .nav-actions {
+    grid-column: 3;
+    gap: 7px;
+  }
+
+  .site.mandora-home .nav-actions .login-btn {
+    min-height: 40px;
+    padding: 7px 11px;
+    font-size: 15px;
+  }
+
+  .site.mandora-home .nav-actions .register-btn {
+    min-height: 42px;
+    padding: 7px 12px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .site.mandora-home .navbar {
+    padding: 10px 12px;
+  }
+
+  .site.mandora-home .navbar .brand-image {
+    max-width: 112px;
+  }
+
+  .site.mandora-home .nav-actions {
+    gap: 5px;
+  }
+
+  .site.mandora-home .nav-actions .login-btn {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .site.mandora-home .nav-actions .register-btn {
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+
+  .site.mandora-home .menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* VOXM - Clean navbar without the large capsule */
+.site.mandora-home .home-nav-cluster {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.site.mandora-home .nav-links {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  flex-wrap: nowrap !important;
+  gap: 17px !important;
+  white-space: nowrap;
+}
+
+.site.mandora-home .nav-links a {
+  font-family: 'Zain', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1050px) and (min-width: 851px) {
+  .site.mandora-home .nav-links {
+    gap: 10px !important;
+  }
+
+  .site.mandora-home .nav-links a {
+    font-size: 14px !important;
+  }
+}
+
+
+/* VOXM - Minimal header */
+.site.mandora-home .navbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-height: 72px;
+  padding: 9px clamp(14px, 3vw, 38px) !important;
+}
+
+.site.mandora-home .home-nav-cluster,
+.site.mandora-home .nav-links,
+.site.mandora-home .menu-toggle {
+  display: none !important;
+}
+
+.site.mandora-home .navbar .brand-image {
+  max-width: 135px !important;
+  max-height: 46px !important;
+}
+
+.site.mandora-home .nav-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+  margin-inline-start: auto;
+}
+
+.site.mandora-home .nav-actions .login-btn {
+  min-height: 36px !important;
+  padding: 5px 11px !important;
+  font-size: 14px !important;
+  border-radius: 9px !important;
+}
+
+.site.mandora-home .nav-actions .register-btn {
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  font-size: 15px !important;
+  border-radius: 9px !important;
+}
+
+@media (max-width: 600px) {
+  .site.mandora-home .navbar {
+    min-height: 60px;
+    padding: 7px 9px !important;
+  }
+
+  .site.mandora-home .navbar .brand-image {
+    max-width: 105px !important;
+    max-height: 38px !important;
+  }
+
+  .site.mandora-home .nav-actions {
+    gap: 5px !important;
+  }
+
+  .site.mandora-home .nav-actions .login-btn,
+  .site.mandora-home .nav-actions .register-btn {
+    min-height: 33px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Space only between theme capsule and auth buttons */
+.site.mandora-home .nav-actions {
+  gap: 14px !important;
+}
+
+.site.mandora-home .nav-actions .login-btn {
+  margin-inline-end: 3px !important;
+}
+
+.site.mandora-home .nav-actions .register-btn {
+  margin-inline-start: 3px !important;
+}
+
+@media (max-width: 600px) {
+  .site.mandora-home .nav-actions {
+    gap: 9px !important;
+  }
+}
+
+/* =========================================
+   VOXM - Premium Dark Mode | Homepage
+   ========================================= */
+:root[data-theme="dark"] .site.mandora-home {
+  background: #101C19 !important;
+  color: #EAF4EF !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home main,
+:root[data-theme="dark"] .site.mandora-home section {
+  color: #EAF4EF;
+}
+
+:root[data-theme="dark"] .site.mandora-home .navbar {
+  background: rgba(19, 38, 31, .94) !important;
+  border-color: rgba(164, 228, 197, .12) !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home h1,
+:root[data-theme="dark"] .site.mandora-home h2,
+:root[data-theme="dark"] .site.mandora-home h3 {
+  color: #F2FBF6 !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home p,
+:root[data-theme="dark"] .site.mandora-home small {
+  color: #B8CCC1;
+}
+
+:root[data-theme="dark"] .site.mandora-home .course-card,
+:root[data-theme="dark"] .site.mandora-home .feature-card,
+:root[data-theme="dark"] .site.mandora-home .faq-item,
+:root[data-theme="dark"] .site.mandora-home .stat-card {
+  background: #192B24 !important;
+  color: #EAF4EF !important;
+  border: 1px solid rgba(164, 228, 197, .13) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18) !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home input,
+:root[data-theme="dark"] .site.mandora-home select,
+:root[data-theme="dark"] .site.mandora-home textarea {
+  background: #172720 !important;
+  color: #F2FBF6 !important;
+  border-color: #385548 !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home input::placeholder,
+:root[data-theme="dark"] .site.mandora-home textarea::placeholder {
+  color: #91A99B !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home a:not(.primary-btn):not(.login-btn):not(.register-btn) {
+  color: #A4E4C5;
+}
+
+:root[data-theme="dark"] .site.mandora-home .primary-btn,
+:root[data-theme="dark"] .site.mandora-home .login-btn,
+:root[data-theme="dark"] .site.mandora-home .register-btn {
+  color: #17231D !important;
+  background: #FF984D !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home footer {
+  background: #0B1511 !important;
+  color: #D9E9DF !important;
+  border-color: rgba(164, 228, 197, .12) !important;
+}
+
+:root[data-theme="dark"] .site.mandora-home .section,
+:root[data-theme="dark"] .site.mandora-home .courses-section,
+:root[data-theme="dark"] .site.mandora-home .features-section,
+:root[data-theme="dark"] .site.mandora-home .faq-section {
+  background-color: transparent !important;
+}

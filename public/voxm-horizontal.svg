@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220">
+  <g font-family="Arial, sans-serif" font-size="160"
+     font-weight="900" letter-spacing="-8">
+    <text x="15" y="165" fill="#126B4F">VO</text>
+    <text x="285" y="165" fill="#F47721">X</text>
+    <text x="405" y="165" fill="#126B4F">M</text>
+  </g>
+  <path d="M105 75 C230 175 365 35 610 20"
+        fill="none" stroke="#F47721"
+        stroke-width="15" stroke-linecap="round"/>
+  <path d="M590 12 L635 16 L606 43 Z" fill="#F47721"/>
+</svg>

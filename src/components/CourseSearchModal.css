@@ -1,0 +1,129 @@
+ .md-course-search-overlay {
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.56);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  animation:mdSearchFadeIn .18s ease both;
+}
+.md-course-search-modal {
+  position:relative;
+  width:min(100%,480px);
+  padding:42px 30px 30px;
+  border-radius:26px;
+  background:#fff;
+  color:#1f2937;
+  box-shadow:0 22px 70px rgba(0,0,0,.22);
+  animation:mdSearchModalIn .22s ease both;
+}
+.md-course-search-modal h2 {
+  margin:0 0 30px;
+  text-align:center;
+  color:#991b1b;
+  font-family:inherit;
+  font-size:22px;
+  font-weight:900;
+}
+.md-course-search-close {
+  position:absolute;
+  top:13px;
+  left:14px;
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:#f3f4f6;
+  color:#6b7280;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+.md-course-search-close:hover {
+  background:#e5e7eb;
+  color:#111827;
+}
+.md-course-search-input-wrap {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  color:#9ca3af;
+  border-bottom:1px solid #e5e7eb;
+  transition:border-color .18s ease;
+}
+.md-course-search-input-wrap:focus-within {
+  border-bottom-color:#b91c1c;
+}
+.md-course-search-input-wrap svg {
+  flex:0 0 auto;
+  color:#9ca3af;
+}
+.md-course-search-input-wrap input {
+  width:100%;
+  min-width:0;
+  height:49px;
+  padding:0 2px;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  box-shadow:none;
+  color:#111827;
+  font:inherit;
+  font-size:15px;
+  text-align:right;
+  direction:rtl;
+}
+.md-course-search-input-wrap input::placeholder {
+  color:#9ca3af;
+  opacity:1;
+}
+.md-course-search-input-wrap input:focus {
+  outline:0;
+  border:0;
+  box-shadow:none;
+}
+.md-course-search-submit {
+  width:100%;
+  min-height:48px;
+  margin-top:28px;
+  border:0;
+  border-radius:10px;
+  background:#b91c1c;
+  color:#fff;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  transition:background .18s ease,transform .18s ease;
+}
+.md-course-search-submit:hover:not(:disabled) {
+  background:#991b1b;
+  transform:translateY(-1px);
+}
+.md-course-search-submit:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+@keyframes mdSearchFadeIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+@keyframes mdSearchModalIn {
+  from {opacity:0;transform:translateY(10px) scale(.98)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:480px) {
+  .md-course-search-modal {
+    padding:40px 21px 23px;
+    border-radius:23px;
+  }
+  .md-course-search-modal h2 {font-size:20px}
+}

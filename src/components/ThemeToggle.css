@@ -1,0 +1,94 @@
+.theme-toggle {
+  position: relative;
+  width: 62px;
+  height: 34px;
+  min-width: 62px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: linear-gradient(120deg, #43A047, #0784C7);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: .25s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.toggle-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #D99A00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 3px;
+  transition: transform .25s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.theme-toggle[aria-pressed="true"] .toggle-circle {
+  transform: translateX(-28px);
+  color: #075985;
+}
+
+.toggle-circle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-moon { display: none; }
+.theme-toggle[aria-pressed="true"] .icon-sun { display: none; }
+.theme-toggle[aria-pressed="true"] .icon-moon { display: block; }
+
+.theme-toggle-inline {
+  position: relative;
+}
+
+.theme-toggle-fixed {
+  position: fixed;
+  z-index: 1000;
+  bottom: 20px;
+  left: 20px;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle-fixed {
+    bottom: 15px;
+    left: 12px;
+  }
+}
+
+
+/* MANDORA orange theme capsule */
+.theme-toggle {
+  background: linear-gradient(120deg, #FC8D00, #E75200) !important;
+  border: 1px solid #E75200 !important;
+  box-shadow: 0 3px 12px rgba(231, 82, 0, .25);
+}
+
+.theme-toggle .toggle-circle {
+  background: #FFFFFF;
+  color: #E75200;
+}
+
+.theme-toggle[aria-pressed="true"] .toggle-circle {
+  color: #E75200;
+}
+
+.md-shell-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.md-shell-account .theme-toggle-inline {
+  margin-inline-start: 5px;
+}

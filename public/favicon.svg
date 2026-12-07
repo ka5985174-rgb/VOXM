@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <circle cx="160" cy="160" r="154" fill="#126B4F"/>
+  <path d="M65 105 L160 135 L255 105 L255 195 L160 220 L65 195 Z"
+        fill="none" stroke="#65C6A0" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M160 135 L160 220" stroke="#65C6A0" stroke-width="8"/>
+  <path d="M95 75 L160 48 L225 75 L160 105 Z" fill="#F47721"/>
+  <path d="M225 75 L225 105" stroke="#F47721" stroke-width="6"/>
+  <text x="160" y="275" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="53" font-weight="bold"
+        fill="#FFFFFF">VO<tspan fill="#F47721">X</tspan>M</text>
+</svg>

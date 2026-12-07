@@ -1,0 +1,79 @@
+.payments-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  direction: rtl;
+  border-radius: 14px;
+}
+
+.payments-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background: var(--surface, #fff);
+  color: var(--text, #1f2937);
+}
+
+.payments-table th,
+.payments-table td {
+  padding: 13px 15px;
+  text-align: right;
+  border-bottom: 1px solid var(--border, #e4ebf5);
+  white-space: nowrap;
+}
+
+.payments-table th {
+  background: var(--soft, #d1fae5);
+  color: var(--text, #1f2937);
+  font-weight: 700;
+}
+
+.payments-table tbody tr:hover {
+  background: var(--background, #faf8f0);
+}
+
+.payments-empty {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted, #8293a9);
+}
+
+.payment-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--soft, #d1fae5);
+  color: var(--primary-dark, #064e3b);
+}
+
+.payment-pending {
+  color: #b45309;
+  background: #fff7ed;
+}
+
+.payment-failed,
+.payment-cancelled,
+.payment-canceled {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.payment-refunded {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.payment-unknown {
+  color: var(--muted, #8293a9);
+}
+
+@media (max-width: 640px) {
+  .payments-table th,
+  .payments-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

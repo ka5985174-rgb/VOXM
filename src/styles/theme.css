@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Zain:wght@200;300;400;500;600;700;800;900&display=swap');
+
+
+@font-face {
+  font-family: 'Almarai';
+  src: url('/fonts/Almarai-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Almarai';
+  src: url('/fonts/Almarai-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Almarai';
+  src: url('/fonts/Almarai-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ================================
+   VOXM â€” CENTRAL BRAND SYSTEM
+================================ */
+
+:root {
+  color-scheme: light;
+  --font-main: 'Zain', sans-serif;
+
+  --voxm-green: #126B4F;
+  --voxm-green-dark: #0B4938;
+  --voxm-green-soft: #E5F2EB;
+  --voxm-orange: #F47721;
+  --voxm-orange-dark: #D95D12;
+  --voxm-cream: #FAF8F0;
+
+  --primary: var(--voxm-orange);
+  --primary-dark: var(--voxm-orange-dark);
+  --secondary: var(--voxm-green);
+  --background: var(--voxm-cream);
+  --surface: #FFFFFF;
+  --text: #18392E;
+  --muted: #71847A;
+  --border: #E1EAE3;
+  --soft: var(--voxm-green-soft);
+
+  --success: #19845C;
+  --success-bg: #E5F5EC;
+  --danger: #C03935;
+  --danger-bg: #FDECEC;
+  --warning: #A76508;
+  --warning-bg: #FFF2D9;
+
+  --shadow: 0 12px 32px rgba(18, 75, 55, .09);
+  --shadow-color: rgba(18, 75, 55, .14);
+
+  --on-primary: #FFFFFF;
+  --on-primary-soft: #FFF0E3;
+  --primary-overlay: rgba(255,255,255,.16);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  font-family: var(--font-main);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --voxm-green: #65C6A0;
+  --voxm-green-dark: #A4E4C5;
+  --voxm-green-soft: #203D32;
+  --voxm-orange: #FF984D;
+  --voxm-orange-dark: #FFB477;
+  --voxm-cream: #101F19;
+
+  --primary: var(--voxm-orange);
+  --primary-dark: #E77A31;
+  --secondary: var(--voxm-green);
+  --background: #101F19;
+  --surface: #193329;
+  --text: #F0F8F2;
+  --muted: #B0C7B9;
+  --border: #345344;
+  --soft: #203D32;
+
+  --success: #65D6A5;
+  --success-bg: #1D4032;
+  --danger: #FF9292;
+  --danger-bg: #482A2A;
+  --warning: #FFD080;
+  --warning-bg: #49391F;
+
+  --shadow: 0 12px 32px rgba(0,0,0,.25);
+  --shadow-color: rgba(0,0,0,.35);
+
+  --on-primary: #281609;
+  --on-primary-soft: #4A3020;
+  --primary-overlay: rgba(255,255,255,.12);
+}
+
+/* Global typography and page foundation */
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-main);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  transition: background-color .25s ease, color .25s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-family: 'Almarai', sans-serif;
+  font-weight: 800;
+}
+
+button, input, textarea, select {
+  color: var(--text);
+}
+
+input, textarea, select {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+a {
+  color: var(--secondary);
+  transition: color .2s ease;
+}
+
+button,
+.primary-btn,
+.register-btn,
+.auth-card button {
+  font-family: var(--font-main);
+}
+
+/* Shared surfaces */
+.site,
+.inner-page,
+.listing-card,
+.detail-main,
+.purchase-card,
+.auth-card,
+.course-card,
+.grade-card,
+.feature-card,
+.faq-item,
+.courses-empty {
+  color: var(--text);
+}
+
+.site,
+.inner-page {
+  background: var(--background);
+}
+
+.listing-card,
+.detail-main,
+.purchase-card,
+.auth-card,
+.course-card,
+.grade-card,
+.feature-card,
+.faq-item,
+.courses-empty {
+  background-color: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Brand text */
+.brand-text b,
+.page-heading h1,
+.listing-info h3,
+.detail-main h1,
+.purchase-card h3,
+.auth-card h1,
+.auth-logo {
+  color: var(--text);
+}
+
+/* VOXM logo sizing â€” applies to common logo locations */
+.brand-image,
+.md-logo-image,
+.ma-brand-image,
+.ma-corner-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Consistent transitions */
+button,
+a,
+input,
+textarea,
+select,
+.listing-card,
+.course-card,
+.feature-card {
+  transition:
+    background-color .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+/* Mobile typography */
+@media (max-width: 600px) {
+  h1 { line-height: 1.35; }
+  h2 { line-height: 1.4; }
+}
+
+
+
+/* VOXM - Dark theme global palette */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --voxm-bg: #101C19;
+  --voxm-surface: #192B24;
+  --voxm-surface-soft: #20382D;
+  --voxm-text: #EAF4EF;
+  --voxm-muted: #B8CCC1;
+  --voxm-border: rgba(164, 228, 197, .14);
+  --voxm-green: #A4E4C5;
+  --voxm-orange: #FF984D;
+}
+
+:root[data-theme="dark"] body {
+  background-color: #101C19;
+  color: #EAF4EF;
+}

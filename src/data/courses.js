@@ -1,0 +1,62 @@
+export const courses = [
+  {
+    id: 1,
+    title: 'اللغة الإنجليزية',
+    teacher: 'مستر عاشور فارس',
+    grade: 'الصف الأول الثانوي',
+    subject: 'اللغة الإنجليزية',
+    price: 220,
+    oldPrice: 300,
+    rating: 4.9,
+    lessons: 35,
+    duration: '6 أشهر',
+    description: 'كورس متكامل لتعلم اللغة الإنجليزية وفهم المنهج الدراسي بطريقة سهلة ومميزة.',
+    icon: '🇬🇧',
+    color: 'blue'
+  },
+  {
+    id: 2,
+    title: 'التأسيس النحوي',
+    teacher: 'مستر اللغة العربية',
+    grade: 'الصف الأول الثانوي',
+    subject: 'اللغة العربية',
+    price: 255,
+    oldPrice: 350,
+    rating: 4.8,
+    lessons: 28,
+    duration: '5 أشهر',
+    description: 'تعلم قواعد اللغة العربية والنحو من البداية وحتى الاحتراف.',
+    icon: '📚',
+    color: 'purple'
+  },
+  {
+    id: 3,
+    title: 'مراجعة الرياضيات',
+    teacher: 'مدرس الرياضيات',
+    grade: 'الصف الثاني الثانوي',
+    subject: 'الرياضيات',
+    price: 300,
+    oldPrice: 400,
+    rating: 4.9,
+    lessons: 40,
+    duration: '6 أشهر',
+    description: 'شرح ومراجعة شاملة لمادة الرياضيات مع تدريبات متنوعة.',
+    icon: '📐',
+    color: 'silver'
+  },
+  {
+    id: 4,
+    title: 'الفيزياء الحديثة',
+    teacher: 'مدرس الفيزياء',
+    grade: 'الصف الثالث الثانوي',
+    subject: 'الفيزياء',
+    price: 280,
+    oldPrice: 350,
+    rating: 4.9,
+    lessons: 32,
+    duration: '5 أشهر',
+    description: 'شرح مبسط للفيزياء مع أمثلة وتدريبات على المنهج.',
+    icon: '⚛️',
+    color: 'blue'
+  }
+];

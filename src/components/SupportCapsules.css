@@ -1,0 +1,64 @@
+.mandora-support {
+  position: fixed;
+  z-index: 999;
+  left: 18px;
+  right: auto;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  direction: rtl;
+}
+
+.mandora-support-btn {
+  min-width: 132px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.mandora-support-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0,0,0,.23);
+}
+
+.mandora-support-btn svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.mandora-whatsapp { background: #168B55; }
+.mandora-call { background: #0784C7; }
+
+@media (max-width: 600px) {
+  .mandora-support {
+    left: 10px;
+    right: auto;
+    bottom: 14px;
+    gap: 8px;
+  }
+
+  .mandora-support-btn {
+    min-width: 112px;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .mandora-support-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
