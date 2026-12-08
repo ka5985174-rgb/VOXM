@@ -1,6 +1,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import './CourseDetails.css';
 import { supabase } from '../lib/supabaseClient';
 
 export default function CourseDetails() {
