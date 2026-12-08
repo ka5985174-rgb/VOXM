@@ -222,354 +222,92 @@ export default function CourseDetails() {
   }
 
   if (loading) {
-    return <main dir="rtl" style={{ padding: 40 }}>جارٍ تحميل تفاصيل الكورس...</main>;
+    return <main className="cd-loading" dir="rtl">جارٍ تحميل تفاصيل الكورس...</main>;
   }
 
   return (
-    <main
-      dir="rtl"
-      style={{
-        minHeight: '100vh',
-        background: 'var(--background)',
-        fontFamily: 'Cairo, Arial, sans-serif',
-        color: 'var(--text)'
-      }}
-    >
-      <header
-        style={{
-          background: 'var(--surface)',
-          padding: '18px 6%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          borderBottom: '1px solid var(--border)'
-        }}
-      >
-        <Link
-          to="/"
-          style={{
-            fontWeight: 900,
-            fontSize: 22,
-            color: 'var(--primary)',
-            textDecoration: 'none',
-            direction: 'ltr'
-          }}
-        >
-          M VOXM
-        </Link>
-
-        <Link
-          to="/courses"
-          style={{ color: 'var(--primary)', textDecoration: 'none' }}
-        >
-          العودة للكورسات
-        </Link>
+    <main className="cd-page" dir="rtl">
+      <header className="cd-header">
+        <Link to="/" className="cd-brand"><img src="/voxm-horizontal.svg" alt="VOXM" /></Link>
+        <Link to="/courses" className="cd-back"><span aria-hidden="true">‹</span> العودة للكورسات</Link>
       </header>
 
-      <section style={{ maxWidth: 950, margin: '35px auto', padding: 20 }}>
-        {error && (
-          <div style={{
-            background: 'var(--danger-bg)',
-            color: 'var(--danger)',
-            padding: 15,
-            borderRadius: 10,
-            marginBottom: 15
-          }}>
-            {error}
-          </div>
-        )}
-
-        {message && (
-          <div style={{
-            background: 'var(--soft)',
-            color: 'var(--primary)',
-            padding: 15,
-            borderRadius: 10,
-            marginBottom: 15
-          }}>
-            {message}
-          </div>
-        )}
+      <div className="cd-shell">
+        {error && <div className="cd-alert cd-error" role="alert">{error}</div>}
+        {message && <div className="cd-alert cd-success" role="status">{message}</div>}
 
         {course && (
-          <div style={{
-            background: 'var(--surface)',
-            padding: 28,
-            borderRadius: 18,
-            border: '1px solid var(--border)'
-          }}>
-            <span style={{
-              background: 'var(--soft)',
-              color: 'var(--primary)',
-              padding: '7px 12px',
-              borderRadius: 20,
-              fontSize: 12
-            }}>
-              {course.grade}
-            </span>
-
-            {course.image_url ? (
-              <img
-                src={course.image_url}
-                alt={course.title}
-                style={{
-                  width: '100%',
-                  maxHeight: 300,
-                  objectFit: 'cover',
-                  borderRadius: 15,
-                  marginTop: 20
-                }}
-              />
-            ) : (
-              <div style={{
-                textAlign: 'center',
-                padding: 30,
-                marginTop: 18,
-                borderRadius: 15,
-                background: 'var(--soft)',
-                fontSize: 75
-              }}>
-                {course.icon || '📘'}
-              </div>
-            )}
-
-            <h1>{course.title}</h1>
-
-            <p style={{ color: 'var(--muted)', lineHeight: 2 }}>
-              {course.description || 'تفاصيل الكورس ستضاف قريباً.'}
-            </p>
-
-            <p>المدرس: {course.teacher || 'غير محدد'}</p>
-            <p>المادة: {course.subject || 'غير محددة'}</p>
-
-            <h2 style={{ color: 'var(--primary)' }}>
-              {course.price} جنيه
-            </h2>
-
-            {!user && (
-              <Link
-                to="/login"
-                style={{
-                  display: 'inline-block',
-                  padding: '13px 22px',
-                  borderRadius: 9,
-                  background: 'var(--primary)',
-                  color: 'var(--on-primary)',
-                  textDecoration: 'none',
-                  fontWeight: 800
-                }}
-              >
-                تسجيل الدخول للاشتراك
-              </Link>
-            )}
-
-            {user && profile?.role === 'student' && (
-              <>
-                <div style={{
-                  padding: 16,
-                  background: 'var(--soft)',
-                  borderRadius: 12,
-                  margin: '20px 0'
-                }}>
-                  <strong>رصيد محفظتك:</strong>{' '}
-                  {wallet ? `${Number(wallet.balance).toFixed(2)} جنيه` : '0.00 جنيه'}
+          <>
+            <section className="cd-hero">
+              <div className="cd-hero-copy">
+                <span className="cd-grade">{course.grade}</span>
+                <h1>{course.title}</h1>
+                <p>{course.description || 'ابدأ رحلتك التعليمية وتابع كل الدروس والمحتويات من مكان واحد.'}</p>
+                <div className="cd-meta">
+                  <span><b>المدرس</b>{course.teacher || 'غير محدد'}</span>
+                  <span><b>المادة</b>{course.subject || 'غير محددة'}</span>
                 </div>
+              </div>
+              <div className="cd-hero-media">
+                {course.image_url ? <img src={course.image_url} alt={course.title} /> : <div className="cd-image-fallback">{course.icon || '📘'}</div>}
+              </div>
+            </section>
 
-                {owned ? (
-                  <div style={{
-                    padding: 15,
-                    borderRadius: 10,
-                    background: 'var(--soft)',
-                    color: 'var(--primary)',
-                    fontWeight: 800
-                  }}>
-                    أنت مشترك في هذا الكورس بالفعل.
+            <section className="cd-purchase">
+              <div className="cd-price-block">
+                <span>سعر الكورس</span>
+                <strong>{Number(course.price || 0).toLocaleString('ar-EG')} <small>جنيه</small></strong>
+                {user && profile?.role === 'student' && <span className="cd-wallet-balance">رصيد محفظتك: {wallet ? Number(wallet.balance).toFixed(2) : '0.00'} جنيه</span>}
+              </div>
+
+              <div className="cd-purchase-actions">
+                {!user && <Link to="/login" className="cd-primary-btn">سجّل الدخول للاشتراك</Link>}
+                {user && profile?.role === 'student' && (
+                  <>
+                    {owned ? <div className="cd-owned">✓ أنت مشترك في هذا الكورس بالفعل</div> : <button className="cd-primary-btn" onClick={handlePurchase} disabled={buying || profile?.grade !== course.grade}>{buying ? 'جارٍ تأكيد الاشتراك...' : 'اشترك الآن من المحفظة'}</button>}
+                    {profile?.grade !== course.grade && <p className="cd-inline-error">هذا الكورس غير مخصص لصفك الدراسي.</p>}
+                    <button className="cd-secondary-btn" onClick={() => setShowTopup(!showTopup)}>{showTopup ? 'إغلاق طلب الشحن' : 'طلب شحن المحفظة'}</button>
+                  </>
+                )}
+                {user && profile?.role !== 'student' && <p className="cd-muted">الاشتراك في الكورسات متاح من حساب الطالب.</p>}
+              </div>
+
+              {showTopup && user && profile?.role === 'student' && (
+                <form className="cd-topup" onSubmit={handleTopupRequest}>
+                  <h3>طلب شحن المحفظة</h3>
+                  <p>أدخل المبلغ والرقم المرجعي للتحويل. سيُضاف الرصيد بعد مراجعة الإدارة وتأكيد استلام المبلغ.</p>
+                  <div className="cd-topup-fields">
+                    <input type="number" min="1" step="0.01" value={topupAmount} onChange={(e) => setTopupAmount(e.target.value)} placeholder="مبلغ الشحن بالجنيه" required />
+                    <input type="text" value={referenceCode} onChange={(e) => setReferenceCode(e.target.value)} placeholder="الرقم المرجعي للتحويل" required />
+                    <button type="submit" disabled={sendingTopup}>{sendingTopup ? 'جارٍ إرسال الطلب...' : 'إرسال طلب الشحن'}</button>
                   </div>
-                ) : (
-                  <button
-                    onClick={handlePurchase}
-                    disabled={buying || profile?.grade !== course.grade}
-                    style={{
-                      padding: '14px 25px',
-                      border: 0,
-                      borderRadius: 10,
-                      background: 'var(--secondary)',
-                      color: '#fff',
-                      fontWeight: 800,
-                      cursor: buying ? 'wait' : 'pointer',
-                      opacity: buying || profile?.grade !== course.grade ? 0.6 : 1
-                    }}
-                  >
-                    {buying ? 'جارٍ تأكيد الاشتراك...' : 'اشترك الآن من المحفظة'}
-                  </button>
-                )}
-
-                {profile?.grade !== course.grade && (
-                  <p style={{ color: 'var(--danger)', marginTop: 12 }}>
-                    هذا الكورس غير مخصص لصفك الدراسي.
-                  </p>
-                )}
-
-                <button
-                  onClick={() => setShowTopup(!showTopup)}
-                  style={{
-                    display: 'block',
-                    marginTop: 15,
-                    padding: '12px 20px',
-                    border: '1px solid var(--primary)',
-                    borderRadius: 10,
-                    background: 'transparent',
-                    color: 'var(--primary)',
-                    fontWeight: 800,
-                    cursor: 'pointer'
-                  }}
-                >
-                  {showTopup ? 'إغلاق طلب الشحن' : 'طلب شحن المحفظة'}
-                </button>
-
-                {showTopup && (
-                  <form
-                    onSubmit={handleTopupRequest}
-                    style={{
-                      marginTop: 18,
-                      padding: 18,
-                      border: '1px solid var(--border)',
-                      borderRadius: 12
-                    }}
-                  >
-                    <h3>طلب شحن المحفظة</h3>
-
-                    <p style={{ color: 'var(--muted)', lineHeight: 1.8 }}>
-                      أدخل المبلغ والرقم المرجعي للتحويل. لن يُضاف الرصيد
-                      إلا بعد مراجعة الإدارة وتأكيد استلام المبلغ.
-                    </p>
-
-                    <input
-                      type="number"
-                      min="1"
-                      step="0.01"
-                      value={topupAmount}
-                      onChange={(e) => setTopupAmount(e.target.value)}
-                      placeholder="مبلغ الشحن بالجنيه"
-                      required
-                      style={{
-                        width: '100%',
-                        padding: 12,
-                        marginBottom: 12,
-                        borderRadius: 8,
-                        border: '1px solid var(--border)',
-                        background: 'var(--background)',
-                        color: 'var(--text)'
-                      }}
-                    />
-
-                    <input
-                      type="text"
-                      value={referenceCode}
-                      onChange={(e) => setReferenceCode(e.target.value)}
-                      placeholder="الرقم المرجعي للتحويل"
-                      required
-                      style={{
-                        width: '100%',
-                        padding: 12,
-                        marginBottom: 12,
-                        borderRadius: 8,
-                        border: '1px solid var(--border)',
-                        background: 'var(--background)',
-                        color: 'var(--text)'
-                      }}
-                    />
-
-                    <button
-                      type="submit"
-                      disabled={sendingTopup}
-                      style={{
-                        padding: '12px 20px',
-                        border: 0,
-                        borderRadius: 8,
-                        background: 'var(--primary)',
-                        color: '#fff',
-                        fontWeight: 800,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {sendingTopup ? 'جارٍ إرسال الطلب...' : 'إرسال طلب الشحن'}
-                    </button>
-                  </form>
-                )}
-              </>
-            )}
-
-            {user && profile?.role !== 'student' && (
-              <p style={{ color: 'var(--muted)' }}>
-                الاشتراك في الكورسات متاح من حساب الطالب.
-              </p>
-            )}
-          </div>
+                </form>
+              )}
+            </section>
+          </>
         )}
 
         {owned && (
-          <section style={{
-            marginTop: 25,
-            background: 'var(--surface)',
-            border: '1px solid var(--border)',
-            borderRadius: 18,
-            padding: 25
-          }}>
-            <h2 style={{ color: 'var(--primary)' }}>محتويات الكورس</h2>
-
-            {sections.length === 0 ? (
-              <p style={{ color: 'var(--muted)' }}>
-                لم تتم إضافة دروس منشورة لهذا الكورس حتى الآن.
-              </p>
-            ) : (
-              sections.map((section) => (
-                <div
-                  key={section.id}
-                  style={{
-                    padding: 18,
-                    marginTop: 15,
-                    border: '1px solid var(--border)',
-                    borderRadius: 12
-                  }}
-                >
-                  <h3>{section.title}</h3>
-
-                  {section.description && (
-                    <p style={{ color: 'var(--muted)' }}>
-                      {section.description}
-                    </p>
-                  )}
-
-                  {section.lessons.map((lesson) => (
-                    <div
-                      key={lesson.id}
-                      style={{
-                        padding: 12,
-                        marginTop: 8,
-                        background: 'var(--soft)',
-                        borderRadius: 8
-                      }}
-                    >
-                      <strong>{lesson.title}</strong>
-                      {lesson.duration_seconds > 0 && (
-                        <span style={{ color: 'var(--muted)', marginRight: 10 }}>
-                          {Math.ceil(lesson.duration_seconds / 60)} دقيقة
-                        </span>
-                      )}
-                      {lesson.description && (
-                        <p style={{ color: 'var(--muted)', marginBottom: 0 }}>
-                          {lesson.description}
-                        </p>
-                      )}
+          <section className="cd-lessons">
+            <div className="cd-section-heading"><div><span>محتوى تعليمي</span><h2>الدروس</h2></div><span className="cd-lesson-count">{sections.reduce((sum, section) => sum + (section.lessons?.length || 0), 0)} درس</span></div>
+            {sections.length === 0 ? <p className="cd-muted">لم تتم إضافة دروس منشورة لهذا الكورس حتى الآن.</p> : sections.map((section, index) => (
+              <details className="cd-section" key={section.id} open={index === 0}>
+                <summary><span className="cd-section-number">{String(index + 1).padStart(2, '0')}</span><span className="cd-section-title">{section.title}</span><span className="cd-section-total">{section.lessons.length} دروس</span><span className="cd-chevron">⌄</span></summary>
+                {section.description && <p className="cd-section-description">{section.description}</p>}
+                <div className="cd-lesson-list">
+                  {section.lessons.map((lesson, lessonIndex) => (
+                    <div className="cd-lesson" key={lesson.id}>
+                      <span className="cd-lesson-icon">▶</span><div className="cd-lesson-info"><strong>{lesson.title}</strong>{lesson.description && <p>{lesson.description}</p>}</div>
+                      {lesson.duration_seconds > 0 && <span className="cd-duration">{Math.ceil(lesson.duration_seconds / 60)} دقيقة</span>}
+                      <span className="cd-lesson-index">{String(lessonIndex + 1).padStart(2, '0')}</span>
                     </div>
                   ))}
                 </div>
-              ))
-            )}
+              </details>
+            ))}
           </section>
         )}
-      </section>
+      </div>
     </main>
   );
 }
